@@ -3,10 +3,10 @@ require 'stream/version'
 
 Gem::Specification.new do |gem|
   gem.name = 'stream-ruby'
-  gem.description = 'Ruby client for getstream.io service'
+  gem.description = 'Feeds v2 (legacy) Ruby client for getstream.io. For Feeds v3, use the getstream-ruby gem.'
   gem.version = Stream::VERSION
   gem.platform = Gem::Platform::RUBY
-  gem.summary = 'A gem that provides a client interface for getstream.io'
+  gem.summary = 'Feeds v2 (legacy) client for getstream.io. For Feeds v3, use getstream-ruby.'
   gem.email = 'support@getstream.io'
   gem.homepage = 'http://github.com/GetStream/stream-ruby'
   gem.authors = ['Tommaso Barbugli', 'Ian Douglas', 'Federico Ruggi']
