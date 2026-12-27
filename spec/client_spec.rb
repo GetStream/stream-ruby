@@ -40,6 +40,21 @@ describe Stream::Client do
     expect(payload[0]['testing']).to eq true
   end
 
+  it 'refuses a user token without a user id' do
+    client = Stream::Client.new('key', 'secret')
+    [nil, ''].each do |user_id|
+      expect { client.create_user_token(user_id) }.to raise_error(ArgumentError)
+      expect { client.create_user_session_token(user_id) }.to raise_error(ArgumentError)
+    end
+  end
+
+  it 'refuses a second user id in the extra data' do
+    client = Stream::Client.new('key', 'secret')
+    [{ 'User_ID' => 'other' }, { user_id: 'other' }].each do |extra_data|
+      expect { client.create_user_token('user', extra_data) }.to raise_error(ArgumentError)
+    end
+  end
+
   it 'on heroku we connect using environment variables' do
     ENV['STREAM_URL'] = 'https://thierry:pass@stream-io-api.com/?app_id=1'
     client = Stream::Client.new
